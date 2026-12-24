@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+// Recursive function to find the sum of the series 1 + 2 + ... + n
+int sumOfSeries(int n) {
+    // Base case: stop recursion when n reaches 0
+    if (n <= 0) {
+        return 0;
+    }
+    // Recursive step: add current n to the sum of (n - 1)
+    return n + sumOfSeries(n - 1);
+}
+
+int main() {
+    int n = 5;
+    
+    int result = sumOfSeries(n);
+    printf("Sum of the series up to %d is: %d\n", n, result);
+    
+    return 0;
+}
