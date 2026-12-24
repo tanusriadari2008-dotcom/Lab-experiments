@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+// Recursive function to find GCD using Euclid's algorithm
+int gcd(int a, int b) {
+    if (b == 0) {
+        return a;
+    }
+    return gcd(b, a % b);
+}
+
+// Function to find LCM using the recursive GCD function
+int lcm(int a, int b) {
+    if (a == 0 || b == 0) {
+        return 0;
+    }
+    // Divide first to prevent integer overflow
+    return (a / gcd(a, b)) * b;
+}
+
+int main() {
+    int num1 = 12, num2 = 18;
+    printf("LCM of %d and %d is %d\n", num1, num2, lcm(num1, num2));
+    return 0;
+}
